@@ -39,4 +39,10 @@ class MieiTest {
         return p;
     }
 
+    @Test
+    void cominciaRosso(){
+        Forza4 p = new Forza4();
+        assertEquals(Disco.ROSSO, p.getTurno());
+    }
+
 }

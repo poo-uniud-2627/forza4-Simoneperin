@@ -1,6 +1,8 @@
 // Forza 4 — Programmazione Orientata agli Oggetti e Laboratorio, Udine, a.a. 2026-27
 package forza4;
 
+import griglia.Griglia;
+
 /**
  * Una partita di Forza 4.
  *
@@ -33,13 +35,16 @@ public class Forza4 {
     public static final int COLONNE = 7;
 
     // TODO: i campi
+    private Disco turno;
+    private Griglia<Disco> griglia = new Griglia<>(RIGHE, COLONNE);
+    
 
     /**
      * Una partita nuova.
      * ensures: tutte le caselle sono vuote, tocca a ROSSO.
      */
     public Forza4() {
-        // TODO
+        turno = Disco.ROSSO;
     }
 
     /**
@@ -47,7 +52,8 @@ public class Forza4 {
      * ensures: ROSSO o GIALLO; a partita finita null, perché non deve giocare nessuno.
      */
     public Disco getTurno() {
-        return null; // TODO
+        if(isFinita()) return null;
+        return this.turno; 
     }
 
     /**
@@ -57,7 +63,9 @@ public class Forza4 {
      *   fra 0 e 6, lancia IllegalArgumentException.
      */
     public Disco get(int riga, int colonna) {
-        return null; // TODO
+        if( riga > 5 || riga < 0 || colonna > 6 || colonna < 0)
+            throw new IllegalArgumentException();
+        return griglia.get(riga,colonna);
     }
 
     /**
@@ -67,7 +75,14 @@ public class Forza4 {
      *   falso. Non lancia eccezioni: per una colonna che non esiste è falso.
      */
     public boolean isValida(int colonna) {
-        return false; // TODO
+        if(!isFinita() && colonna <= 6 && colonna >= 0){
+            for(int i = 0; i< RIGHE;i++){
+                if(griglia.get(i,colonna) == null)
+                    return true;
+            }
+            return false;
+        }
+        return false;
     }
 
     /**
