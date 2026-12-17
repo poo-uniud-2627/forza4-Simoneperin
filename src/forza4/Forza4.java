@@ -37,6 +37,9 @@ public class Forza4 {
     // TODO: i campi
     private Disco turno;
     private Griglia<Disco> griglia = new Griglia<>(RIGHE, COLONNE);
+    private Boolean finita = false;
+    private Disco vincitore;
+
     
 
     /**
@@ -95,7 +98,32 @@ public class Forza4 {
      *   Se isValida(colonna) è falso, lancia IllegalArgumentException e la partita non cambia.
      */
     public int gioca(int colonna) {
-        return -1; // TODO
+        int ritornaRiga = 0;
+        if(isValida(colonna)){
+            for(int i = 0; i < RIGHE; i++){
+                if(griglia.get(i, colonna) == null){
+                    griglia.metti(i, colonna, turno);
+                    ritornaRiga = i;
+                    break;
+                }
+            }
+            if(quattroInFila(ritornaRiga, colonna)){
+                finita = true;
+                vincitore = turno;
+            }else if(griglia.isPiena()){
+                finita = true;
+                vincitore = null;
+            }else{
+                if(getTurno() == Disco.ROSSO){
+                    turno = Disco.GIALLO;
+                }else{
+                    turno = Disco.ROSSO;
+                }
+            }
+            return ritornaRiga;
+        }else{
+            throw new IllegalArgumentException();
+        }
     }
 
     /**
@@ -103,7 +131,7 @@ public class Forza4 {
      * ensures: il colore di chi ha vinto, o null se non ha vinto nessuno (ancora, o perché è finita pari).
      */
     public Disco getVincitore() {
-        return null; // TODO
+        return vincitore; // TODO
     }
 
     /**
@@ -111,7 +139,7 @@ public class Forza4 {
      * ensures: vero se qualcuno ha vinto, o se la griglia è piena.
      */
     public boolean isFinita() {
-        return false; // TODO
+        return finita; // TODO
     }
 
     // ---------------------------------------------------------------------------------------------

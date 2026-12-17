@@ -39,10 +39,17 @@ class MieiTest {
         return p;
     }
 
+    /**
+     * cominciaRosso perchè il gioco ci dice che la prima mossa deve essere fatta
+     * da chi ha il colore rosso
+     */
     @Test
     void cominciaRosso(){
         Forza4 p = new Forza4();
         assertEquals(Disco.ROSSO, p.getTurno());
     }
+
+    @Test
+    void 
 
 }
